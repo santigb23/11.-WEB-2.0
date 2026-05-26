@@ -82,7 +82,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 140px 80px 160px;
+    padding: 100px 80px 120px;
     position: relative;
     overflow: hidden;
   }
@@ -111,12 +111,20 @@
   }
 
   .hero-eyebrow::before {
-    content: '';
-    width: 36px;
-    height: 1px;
-    background: var(--gold);
-    flex-shrink: 0;
+    content: '—';
+    font-size: 18px;
+    line-height: 1;
+    color: var(--gold);
+    margin-right: 8px;
   }
+
+.hero-photo::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; right: 50%; bottom: 0;
+  background: linear-gradient(90deg, rgba(11,31,58,0.0) 0%, rgba(11,31,58,0.18) 60%);
+  pointer-events: none;
+}
 
   .hero-name {
     font-family: 'Playfair Display', serif;
@@ -184,32 +192,50 @@
   /* Photo placeholder */
   .hero-photo {
     position: absolute;
-    right: 80px;
+    right: 120px;
+    left: auto;
     top: 50%;
     transform: translateY(-50%);
-    width: 280px;
-    height: 360px;
-    border: 1px solid rgba(201,168,76,0.2);
-    background: rgba(255,255,255,0.02);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+    width: 820px;
+    height: 1040px;
+    max-height: calc(100vh - 120px);
+    max-width: calc(100vw - 220px);
+    border-radius: 32px;
+    overflow: hidden;
+    background-image: url('images/Imagen torre.png');
+    background-size: contain;
+    background-position: center right;
+    background-repeat: no-repeat;
+    background-color: rgba(11,31,58,0.08);
+    box-shadow: 0 80px 220px rgba(11,31,58,0.45);
+    border: 0;
+    display: block;
+    z-index: 0;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
   }
 
-  .hero-photo-initials {
-    font-family: 'Playfair Display', serif;
-    font-size: 52px;
-    font-style: italic;
-    color: rgba(201,168,76,0.18);
-  }
+  .hero-photo-initials { display: none; }
 
-  .hero-photo-label {
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.18);
+  .hero-photo-label { display: none; }
+
+  /* Ensure hero text sits above the photo */
+  .hero-eyebrow,
+  .hero-name,
+  .hero-name-italic,
+  .hero-desc,
+  .hero-actions,
+  .hero-stats { position: relative; z-index: 2; }
+
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mix-blend-mode: overlay;
+    opacity: 0.65;
+    pointer-events: none;
   }
 
   /* Stats bar */
@@ -647,6 +673,7 @@
     footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
   }
 </style>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -673,10 +700,7 @@
     <a href="#contacto" class="btn-secondary">Contact &nbsp;→</a>
   </div>
 
-  <div class="hero-photo">
-    <div class="hero-photo-initials">SGB</div>
-    <div class="hero-photo-label">Professional photo</div>
-  </div>
+  <div class="hero-photo" aria-hidden="true"></div>
 
   <div class="hero-stats">
     <div class="hero-stat">
@@ -765,17 +789,13 @@
       </div>
     </div>
 
-    <div class="project-divider reveal">
-      <h3>Models in progress</h3>
-    </div>
-
     <div class="project-card reveal">
       <div class="project-card-top">
         <span class="project-number">04</span>
         <span class="project-category">Financial Analysis</span>
       </div>
       <h3 class="project-title">Ratio Analysis</h3>
-      <p class="project-desc">Comprehensive ratio analysis including liquidity, profitability, efficiency, and solvency ratios for financial statement evaluation. In Progress.</p>
+      <p class="project-desc">Comprehensive ratio analysis including liquidity, profitability, efficiency, and solvency ratios for financial statement evaluation.</p>
       <div class="project-tags">
         <span class="tag">Ratios</span>
         <span class="tag">Liquidity</span>
@@ -784,8 +804,12 @@
       </div>
       <div class="project-bottom">
         <span class="project-tool">Excel</span>
-        <a href="#" class="project-cta">In Progress</a>
+        <a href="ratio-analysis.html" class="project-cta">View model →</a>
       </div>
+    </div>
+
+    <div class="project-divider reveal">
+      <h3>Models in progress</h3>
     </div>
 
     <div class="project-card reveal">

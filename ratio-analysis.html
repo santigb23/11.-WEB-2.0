@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ratio Analysis Model — Santiago García Baeza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --gold: #C9A84C;
+    --gold-light: #E2C06A;
+    --white: #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray: #8A94A0;
+    --light-border: rgba(11,31,58,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 40px;
+    background: rgba(11,31,58,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .disclaimer-section {
+    background: rgba(201,168,76,0.08);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 20px 40px;
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  .page-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  .page-hero {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 700px;
+    line-height: 1.8;
+  }
+
+  .analysis-intro {
+    margin-bottom: 48px;
+  }
+
+  .analysis-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+
+  .analysis-intro p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .section-sub,
+  .analysis-intro p,
+  .analysis-intro li,
+  .scenario-section p,
+  .disclaimer,
+  .contact-note p {
+    text-align: justify;
+  }
+
+  .analysis-intro ul {
+    margin-left: 20px;
+    line-height: 1.6;
+  }
+
+  .analysis-intro li {
+    margin-bottom: 8px;
+  }
+
+  .scenario-section {
+    margin-top: 40px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+    border-radius: 14px;
+  }
+
+  .scenario-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .scenario-section p {
+    margin-bottom: 18px;
+    line-height: 1.8;
+  }
+
+  .scenario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+
+  .scenario-table th,
+  .scenario-table td {
+    padding: 14px 16px;
+    border: 1px solid var(--light-border);
+    text-align: left;
+  }
+
+  .scenario-table th {
+    background: var(--off-white);
+    font-weight: 600;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .screenshot-card {
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .screenshot-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .screenshot-card p {
+    color: var(--gray);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .screenshot-frame {
+    display: block;
+    width: 100%;
+    background: #f4f6f9;
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .screenshot-frame img { width: 100%; height: auto; display: block; }
+
+  .pdf-embed {
+    margin-top: 60px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+    border-radius: 14px;
+  }
+
+  .pdf-embed h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .pdf-embed embed {
+    border-radius: 8px;
+  }
+
+  .contact-note {
+    margin-top: 60px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+    border-radius: 14px;
+  }
+
+  .contact-note h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .contact-note p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--gray);
+  }
+
+  .disclaimer {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--navy);
+    margin-top: 20px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+    font-size: 13px;
+    border-top: 1px solid var(--light-border);
+  }
+
+  @media (max-width: 680px) {
+    nav { flex-direction: column; gap: 16px; }
+    .page-shell { padding: 40px 20px 60px; }
+    .disclaimer-section { padding: 20px; }
+  }
+</style>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Santiago García Baeza</a>
+  <a href="index.html" class="btn-secondary">Back to Portfolio</a>
+</nav>
+
+<section class="disclaimer-section">
+  <p>The analysis and values presented on this site are for educational and demonstration purposes only. They do not constitute financial advice or a recommendation to buy or sell securities. Any investment decision based on this information is the sole responsibility of the user.</p>
+</section>
+
+<main class="page-shell">
+  <section class="page-hero">
+    <div class="section-label">Financial Analysis</div>
+    <h1 class="section-heading">Ratio Analysis Model</h1>
+  </section>
+
+  <section class="analysis-intro">
+    <h2>About This Analysis</h2>
+    <p>This comprehensive Ratio Analysis model provides a detailed assessment of financial performance and health through the calculation and interpretation of key financial ratios. The analysis examines liquidity, solvency, efficiency, and profitability metrics to offer a complete picture of a company's financial position.</p>
+  </section>
+
+  <section class="scenario-section">
+    <h2>Key Metrics Covered</h2>
+    <p>The model encompasses a comprehensive set of financial metrics organized into four main categories:</p>
+    <table class="scenario-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Key Ratios</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Liquidity</td>
+          <td>Current Ratio, Quick Ratio, Cash Ratio, Defensive interval</td>
+          <td>Assess short-term financial flexibility and ability to pay obligations</td>
+        </tr>
+        <tr>
+          <td>Solvency</td>
+          <td>Debt to equity, Debt to capital, Financial Leverage, Interest Coverage, Debt to EBITDA, Debt Service Coverage</td>
+          <td>Analyze capital structure and long-term solvency risk</td>
+        </tr>
+        <tr>
+          <td>Efficiency</td>
+          <td>Receivables Turnover, DSO (Days of Sales Outstanding), Inventory Turnover, DOH (Days of Inventory on Hand), Payables Turnover, DPO (Days Payable Outstanding), CCC (Cash Conversion Cycle), Total Asset Turnover, Fixed Asset Turnover, Working Capital Turnover</td>
+          <td>Measure how effectively assets and working capital are deployed to generate revenue</td>
+        </tr>
+        <tr>
+          <td>Profitability</td>
+          <td>Gross Profit Margin, EBIT Margin, EBT Margin, Net Profit Margin, ROIC (Return on Invested Capital), ROA (Return on Assets), ROE (Return on Equity)</td>
+          <td>Evaluate earnings quality and return on invested capital</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="screenshot-grid">
+    <div class="screenshot-card">
+      <h3>Liquidity Ratios</h3>
+      <p>Liquidity All liquidity ratios have been falling gradually over the period, but this is mainly because cash has been used for investments and acquisitions rather than any real financial stress. The Current Ratio stays above 1x in every year, and even with the Cash Ratio coming down, the company keeps a very comfortable cash position compared to most peers. The Defensive Interval numbers make it clear that short term obligations are simply not a concern here.</p>
+      <div class="screenshot-frame">
+        <img src="images/Liquidity Ratios.png" alt="Liquidity ratios">
+      </div>
+    </div>
+
+    <div class="screenshot-card">
+      <h3>Solvency Ratios</h3>
+      <p>Solvency The balance sheet has got noticeably better since 2023, with divestment proceeds boosting equity and bringing Debt to Equity down to 1.40x. Debt to EBITDA and Debt Service Coverage look high but you have to consider that project finance works differently, long term non-recourse debt is just how these businesses are structured and not necessarily a red flag. The big swings in Interest Coverage are mostly explained by large disposal gains hitting EBIT in certain years, particularly 2024.</p>
+      <div class="screenshot-frame">
+        <img src="images/Solvency Ratios.png" alt="Solvency ratios">
+      </div>
+    </div>
+
+    <div class="screenshot-card">
+      <h3>Efficiency Ratios</h3>
+      <p>Efficiency The Cash Conversion Cycle is probably the most interesting number here, going from -746 to -1,060 days over the period. Basically Ferrovial gets paid by clients well before it has to pay its suppliers, which gives the company a source of free financing built into its day to day operations. Asset turnover is low, but that is pretty normal when most of the balance sheet is made up of long lived infrastructure assets. Working Capital Turnover improving to 8.68x shows the business is being run more efficiently over time.</p>
+      <div class="screenshot-frame">
+        <img src="images/Efficiency Ratios.png" alt="Efficiency ratios">
+      </div>
+    </div>
+
+    <div class="screenshot-card">
+      <h3>Profitability Ratios</h3>
+      <p>Profitability Gross Margin has grown steadily to 88.3%, around 27 points above the sector average, which makes sense given that concession revenues tend to be recurring and variable costs are relatively low. The 2024 margins are not representative because they include large disposal gains that distort the picture. Leaving those aside, the 2025 figures still look good compared to peers, and ROIC staying above the cost of capital throughout the period shows the business is genuinely creating value.</p>
+      <div class="screenshot-frame">
+        <img src="images/Profitability Ratios.png" alt="Profitability ratios">
+      </div>
+    </div>
+  </section>
+
+  <section class="pdf-embed">
+    <h2>Complete Ratio Analysis Model</h2>
+    <embed src="Ratio Analysis Model PDF.pdf" width="100%" height="600px" type="application/pdf">
+  </section>
+
+  <section class="contact-note">
+    <h2><i class="fas fa-file-excel" style="color: #217346; margin-right: 8px; font-size: 20px;"></i> Get the Full Excel Model</h2>
+    <p>If you would like me to send you the complete original Excel file with all calculations and supporting schedules, feel free to email me. You can find my contact details in the Contact section.</p>
+  </section>
+</main>
+<footer>
+  © 2025 Santiago García Baeza — Ratio Analysis Model
+</footer>
+</body>
+</html>
