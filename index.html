@@ -118,13 +118,74 @@
     margin-right: 8px;
   }
 
-.hero-photo::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; right: 50%; bottom: 0;
-  background: linear-gradient(90deg, rgba(11,31,58,0.0) 0%, rgba(11,31,58,0.18) 60%);
-  pointer-events: none;
-}
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; right: 50%; bottom: 0;
+    background: linear-gradient(90deg, rgba(11,31,58,0.0) 0%, rgba(11,31,58,0.18) 60%);
+    pointer-events: none;
+  }
+
+  .hero-floating {
+    position: absolute;
+    top: 8%;
+    right: 96px;
+    width: 920px;
+    height: 820px;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+
+  .hero-floating span {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,1);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+  }
+
+  .hero-floating span:nth-child(1) { top: 8%; left: -6%; }
+  .hero-floating span:nth-child(2) { top: 16%; right: -4%; }
+  .hero-floating span:nth-child(3) { top: 24%; left: 18%; }
+  .hero-floating span:nth-child(4) { top: 34%; right: 4%; }
+  .hero-floating span:nth-child(5) { top: 48%; left: -2%; }
+  .hero-floating span:nth-child(6) { top: 54%; right: 22%; }
+  .hero-floating span:nth-child(7) { top: 66%; left: 26%; }
+  .hero-floating span:nth-child(8) { top: 72%; right: 36%; }
+  .hero-floating span:nth-child(9) { top: 58%; left: 52%; }
+
+  .hero-floating span:nth-child(odd) { filter: blur(0.45px); }
+  .hero-floating span:nth-child(even) { filter: blur(0.1px); }
+  .hero-floating span:nth-child(1) { font-size: 12px; }
+  .hero-floating span:nth-child(2) { font-size: 11px; }
+  .hero-floating span:nth-child(3) { font-size: 12px; }
+  .hero-floating span:nth-child(4) { font-size: 10px; }
+  .hero-floating span:nth-child(5) { font-size: 12px; }
+  .hero-floating span:nth-child(6) { font-size: 11px; }
+  .hero-floating span:nth-child(7) { font-size: 12px; }
+  .hero-floating span:nth-child(8) { font-size: 10px; }
+  .hero-floating span:nth-child(9) { font-size: 11px; }
+
+  .hero-floating span::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    box-shadow: 0 0 32px rgba(255,255,255,0.08);
+    opacity: 0.3;
+    pointer-events: none;
+  }
 
   .hero-name {
     font-family: 'Playfair Display', serif;
@@ -701,6 +762,17 @@
   </div>
 
   <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-floating" aria-hidden="true">
+    <span>IRR</span>
+    <span>WACC</span>
+    <span>ROIC</span>
+    <span>PayBack</span>
+    <span>MOIC</span>
+    <span>NPV</span>
+    <span>DCF</span>
+    <span>NOPAT</span>
+    <span>FCF</span>
+  </div>
 
   <div class="hero-stats">
     <div class="hero-stat">
@@ -937,6 +1009,7 @@
   <span>CFA Level I · Madrid, Spain</span>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
@@ -951,6 +1024,97 @@
   window.addEventListener('scroll', () => {
     navbar.style.padding = window.scrollY > 60 ? '16px 80px' : '24px 80px';
   });
+
+  const floatingItems = document.querySelectorAll('.hero-floating span');
+  const floatingContainer = document.querySelector('.hero-floating');
+
+  function randomRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function animateFloatingWithGSAP() {
+    const floatingTweens = [];
+    floatingItems.forEach((item, index) => {
+      gsap.set(item, {
+        scale: randomRange(0.92, 1.08),
+        opacity: 0.98,
+        filter: `blur(${randomRange(index % 2 === 0 ? 0.08 : 0.18, index % 2 === 0 ? 0.45 : 0.7)}px)`,
+        x: 0,
+        y: 0,
+        transformOrigin: 'center center'
+      });
+
+      const tween = gsap.to(item, {
+        x: randomRange(-170, 170),
+        y: randomRange(-170, 170),
+        duration: randomRange(18, 24),
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: randomRange(0, 2),
+        repeatDelay: randomRange(0.5, 2),
+        opacity: 0.98
+      });
+      floatingTweens.push(tween);
+    });
+
+    let idleTimeout;
+    let idleMode = false;
+
+    function updateSpeed(faster) {
+      const scale = faster ? 1.3 : 0.8;
+      floatingTweens.forEach(tween => tween.timeScale(scale));
+      idleMode = faster;
+    }
+
+    function resetIdleTimer() {
+      clearTimeout(idleTimeout);
+      if (idleMode) updateSpeed(false);
+      idleTimeout = setTimeout(() => updateSpeed(true), 1000);
+    }
+
+    window.addEventListener('mousemove', (event) => {
+      resetIdleTimer();
+      const x = (event.clientX / window.innerWidth - 0.5) * 14;
+      const y = (event.clientY / window.innerHeight - 0.5) * 14;
+      gsap.to(floatingContainer, {
+        x,
+        y,
+        duration: 0.9,
+        ease: 'power3.out'
+      });
+    });
+
+    resetIdleTimer();
+  }
+
+  function animateFloatingFallback() {
+    floatingItems.forEach((item, index) => {
+      const duration = randomRange(18, 24);
+      item.style.opacity = '0.98';
+      item.style.animation = `float-fallback-${index + 1} ${duration}s ease-in-out infinite alternate`;
+
+      const keyframes = `@keyframes float-fallback-${index + 1} { 
+        0% { transform: translate(0, 0); opacity: 0.98; }
+        50% { transform: translate(${randomRange(-170, 170)}px, ${randomRange(-170, 170)}px); opacity: 0.98; }
+        100% { transform: translate(${randomRange(-120, 120)}px, ${randomRange(-120, 120)}px); opacity: 0.98; }
+      }`;
+      const styleSheet = document.styleSheets[0];
+      styleSheet.insertRule(keyframes, styleSheet.cssRules.length);
+    });
+
+    window.addEventListener('mousemove', (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 14;
+      const y = (event.clientY / window.innerHeight - 0.5) * 14;
+      floatingContainer.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+
+  if (window.gsap && gsap.to) {
+    animateFloatingWithGSAP();
+  } else {
+    animateFloatingFallback();
+  }
 </script>
 
 </body>
